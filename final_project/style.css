@@ -160,3 +160,13 @@ body {
     .main-content { width: 100%; }
     body { overflow-y: auto; }
 }
+
+#page-image {
+    width: 100%;          /* Fills the container width (or set a fixed width like 400px) */
+    max-width: 500px;     /* Stops the image from getting too huge on wide screens */
+    height: 350px;        /* Forces every image to be the exact same height */
+    object-fit: cover;    /* Crops edges evenly instead of stretching/squishing the photo */
+    object-position: center; /* Keeps the center of the photo in view */
+    border-radius: 12px;  /* Optional: gives the image nice rounded corners */
+    display: block;       /* Removes tiny extra whitespace under the image */
+}
