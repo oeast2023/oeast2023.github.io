@@ -2,49 +2,49 @@ function updatePageContent() {
     pyramid: {
         header: "",
         title: "",
-        text: "<p></p>";
+        text: "<p></p>",
         updateScreen();
     },
     olive: {
         header: "",
         title: "",
-        text: "<p></p>";
+        text: "<p></p>",
         updateScreen();
     },
     ranch: {
         header: "",
         title: "",
-        text: "<p></p>";
+        text: "<p></p>",
         updateScreen();
     },
   statue: {
         header: "",
         title: "",
-        text: "<p></p>";
+        text: "<p></p>",
         updateScreen();
     },
     lighthouse: {
         header: "",
         title: "",
-        text: "<p></p>";
+        text: "<p></p>",
         updateScreen();
     },
     pirates: {
         header: "",
         title: "",
-        text: "<p></p>";
+        text: "<p></p>",
         updateScreen();
     },
     rhode: {
         header: "",
         title: "",
-        text: "<p></p>";
+        text: "<p></p>",
         updateScreen();
     },
     wonder: {
         header: "",
         title: "",
-        text: "<p></p>";
+        text: "<p></p>",
         updateScreen();
     }
 };
