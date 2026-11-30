@@ -2,42 +2,50 @@ function updatePageContent() {
     pyramid: {
         header: "",
         title: "",
-        text: "<p></p>"
+        text: "<p></p>";
+        updateScreen();
     },
     olive: {
         header: "",
         title: "",
-        text: "<p></p>"
+        text: "<p></p>";
+        updateScreen();
     },
     ranch: {
         header: "",
         title: "",
-        text: "<p></p>"
+        text: "<p></p>";
+        updateScreen();
     },
   statue: {
         header: "",
         title: "",
-        text: "<p></p>"
+        text: "<p></p>";
+        updateScreen();
     },
     lighthouse: {
         header: "",
         title: "",
-        text: "<p></p>"
+        text: "<p></p>";
+        updateScreen();
     },
     pirates: {
         header: "",
         title: "",
-        text: "<p></p>"
+        text: "<p></p>";
+        updateScreen();
     },
     rhode: {
         header: "",
         title: "",
-        text: "<p></p>"
+        text: "<p></p>";
+        updateScreen();
     },
     wonder: {
         header: "",
         title: "",
-        text: "<p></p>"
+        text: "<p></p>";
+        updateScreen();
     }
 };
 
@@ -69,7 +77,7 @@ function updatePageContent(pageKey) {
  * Restores everything back to Meemaw's original starter history view layout
  */
 function resetToHome() {
-    document.getElementById("page-header").textContent = "RISE AND GRIND";
+    document.getElementById("page-header").textContent = "The Council (us) Has Decided…Here Are Your New World Wonders!";
     
     document.getElementById("dynamic-text").innerHTML = `
         <h2>What is a wonder</h2>
