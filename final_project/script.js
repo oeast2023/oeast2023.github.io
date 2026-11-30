@@ -2,42 +2,58 @@ const pageData = {
     pyramid: {
         header: "Bass Pro Pyramid",
         title: "About the Pyramid",
-        text: "<p>Write your Bass Pro Pyramid description here...</p>"
+        text: "<p>Write your Bass Pro Pyramid description here...</p>",
+        image: "pyramid.jpg",
+        alt: "Bass Pro Shops Pyramid"
     },
     olive: {
         header: "Olive Garden",
         title: "Unlimited Breadsticks",
-        text: "<p>Write your Olive Garden description here...</p>"
+        text: "<p>Write your Olive Garden description here...</p>",
+        image: "olive-garden.jpg",
+        alt: "Olive Garden breadsticks"
     },
     ranch: {
         header: "Lazy 5 Ranch",
         title: "About Lazy 5 Ranch",
-        text: "<p>Write your Lazy 5 Ranch description here...</p>"
+        text: "<p>Write your Lazy 5 Ranch description here...</p>",
+        image: "ranch.jpg",
+        alt: "Animals at Lazy 5 Ranch"
     },
     statue: {
         header: "Buc-ee's Statue",
         title: "All Hail the Beaver",
-        text: "<p>Write your Buc-ee's Statue description here...</p>"
+        text: "<p>Write your Buc-ee's Statue description here...</p>",
+        image: "bucees.jpg",
+        alt: "Buc-ee's Beaver Statue"
     },
     lighthouse: {
         header: "Strollo’s Lighthouse",
         title: "About Strollo's Lighthouse",
-        text: "<p>Write your Strollo's Lighthouse description here...</p>"
+        text: "<p>Write your Strollo's Lighthouse description here...</p>",
+        image: "lighthouse.jpg",
+        alt: "Strollo's Lighthouse"
     },
     pirates: {
         header: "Disneyland’s Pirates of the Caribbean",
         title: "Dead Men Tell No Tales",
-        text: "<p>Write your Pirates description here...</p>"
+        text: "<p>Write your Pirates description here...</p>",
+        image: "pirates.jpg",
+        alt: "Pirates of the Caribbean ride"
     },
     rhode: {
         header: "Entire State of Rhode Island",
         title: "The Ocean State",
-        text: "<p>Write your Rhode Island description here...</p>"
+        text: "<p>Write your Rhode Island description here...</p>",
+        image: "rhode-island.jpg",
+        alt: "Map of Rhode Island"
     },
     wonder: {
         header: "I Wonder…",
         title: "Deep Thoughts",
-        text: "<p>Write your I Wonder description here...</p>"
+        text: "<p>Write your I Wonder description here...</p>",
+        image: "wonder.jpg",
+        alt: "I Wonder graphic"
     }
 };
 
@@ -53,11 +69,18 @@ function updatePageContent(pageKey) {
         ${selectedContent.text}
     `;
 
-    // 2. Clear active highlight from all sidebar buttons
+    // 2. Swap the image and alt text
+    const pageImg = document.getElementById("page-image");
+    if (pageImg && selectedContent.image) {
+        pageImg.src = selectedContent.image;
+        pageImg.alt = selectedContent.alt || selectedContent.header;
+    }
+
+    // 3. Clear active highlight from all sidebar buttons
     const buttons = document.querySelectorAll(".nav-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
 
-    // 3. Highlight the clicked button
+    // 4. Highlight the clicked button
     const activeTargetBtn = document.getElementById(`btn-${pageKey}`);
     if (activeTargetBtn) {
         activeTargetBtn.classList.add("active");
@@ -75,6 +98,13 @@ function resetToHome() {
         <p>Wow I’m talking about a wonder...</p>
         <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
     `;
+
+    // Restore the original home image
+    const pageImg = document.getElementById("page-image");
+    if (pageImg) {
+        pageImg.src = "peabody.png";
+        pageImg.alt = "Mr. Peabody and Sherman";
+    }
 
     // Remove active highlight from all buttons
     const buttons = document.querySelectorAll(".nav-btn");
