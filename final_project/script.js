@@ -1,60 +1,51 @@
-function updatePageContent() {
+const pageData = {
     pyramid: {
-        header: "",
-        title: "",
-        text: "<p></p>",
-        updateScreen();
+        header: "Bass Pro Pyramid",
+        title: "About the Pyramid",
+        text: "<p>Write your Bass Pro Pyramid description here...</p>"
     },
     olive: {
-        header: "",
-        title: "",
-        text: "<p></p>",
-        updateScreen();
+        header: "Olive Garden",
+        title: "Unlimited Breadsticks",
+        text: "<p>Write your Olive Garden description here...</p>"
     },
     ranch: {
-        header: "",
-        title: "",
-        text: "<p></p>",
-        updateScreen();
+        header: "Lazy 5 Ranch",
+        title: "About Lazy 5 Ranch",
+        text: "<p>Write your Lazy 5 Ranch description here...</p>"
     },
-  statue: {
-        header: "",
-        title: "",
-        text: "<p></p>",
-        updateScreen();
+    statue: {
+        header: "Buc-ee's Statue",
+        title: "All Hail the Beaver",
+        text: "<p>Write your Buc-ee's Statue description here...</p>"
     },
     lighthouse: {
-        header: "",
-        title: "",
-        text: "<p></p>",
-        updateScreen();
+        header: "Strollo’s Lighthouse",
+        title: "About Strollo's Lighthouse",
+        text: "<p>Write your Strollo's Lighthouse description here...</p>"
     },
     pirates: {
-        header: "",
-        title: "",
-        text: "<p></p>",
-        updateScreen();
+        header: "Disneyland’s Pirates of the Caribbean",
+        title: "Dead Men Tell No Tales",
+        text: "<p>Write your Pirates description here...</p>"
     },
     rhode: {
-        header: "",
-        title: "",
-        text: "<p></p>",
-        updateScreen();
+        header: "Entire State of Rhode Island",
+        title: "The Ocean State",
+        text: "<p>Write your Rhode Island description here...</p>"
     },
     wonder: {
-        header: "",
-        title: "",
-        text: "<p></p>",
-        updateScreen();
+        header: "I Wonder…",
+        title: "Deep Thoughts",
+        text: "<p>Write your I Wonder description here...</p>"
     }
 };
-
 
 function updatePageContent(pageKey) {
     const selectedContent = pageData[pageKey];
     if (!selectedContent) return;
 
-    // 1. Swap layout properties directly from internal memories safely
+    // 1. Swap header and text content
     document.getElementById("page-header").textContent = selectedContent.header;
     
     document.getElementById("dynamic-text").innerHTML = `
@@ -62,11 +53,11 @@ function updatePageContent(pageKey) {
         ${selectedContent.text}
     `;
 
-    // 2. Clear highlighting style configurations across sidebar elements
+    // 2. Clear active highlight from all sidebar buttons
     const buttons = document.querySelectorAll(".nav-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
 
-    // 3. Mount target active highlighting configuration
+    // 3. Highlight the clicked button
     const activeTargetBtn = document.getElementById(`btn-${pageKey}`);
     if (activeTargetBtn) {
         activeTargetBtn.classList.add("active");
@@ -74,18 +65,18 @@ function updatePageContent(pageKey) {
 }
 
 /**
- * Restores everything back to Meemaw's original starter history view layout
+ * Restores everything back to the original starter view
  */
 function resetToHome() {
     document.getElementById("page-header").textContent = "The Council (us) Has Decided…Here Are Your New World Wonders!";
     
     document.getElementById("dynamic-text").innerHTML = `
         <h2>What is a wonder</h2>
-                    <p>Wow I’m talking about a wonder..</p>
-                    <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
+        <p>Wow I’m talking about a wonder...</p>
+        <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
     `;
 
-    // Strip out active focuses across buttons
+    // Remove active highlight from all buttons
     const buttons = document.querySelectorAll(".nav-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
 }
