@@ -170,3 +170,15 @@ body {
     border-radius: 12px;  /* Optional: gives the image nice rounded corners */
     display: block;       /* Removes tiny extra whitespace under the image */
 }
+
+/* Make the I Wonder button completely invisible by default */
+#btn-wonder {
+    opacity: 0;
+    transition: opacity 0.3s ease; /* Smoothly fades in when hovered */
+}
+
+/* Reveal the button when the user hovers over it (or tabs to it) */
+#btn-wonder:hover,
+#btn-wonder:focus {
+    opacity: 1;
+}
