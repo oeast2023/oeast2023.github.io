@@ -30,8 +30,7 @@ body {
 /* Layout Framework structure */
 .app-container {
     display: flex;
-    width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 /* Sidebar Panel (Occupies exactly 20% viewport width) */
@@ -95,17 +94,15 @@ body {
 
 /* Main Display Canvas (Occupies remaining 80% width) */
 .main-content {
-    width: 80%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
+    position: relative;
+    flex: 1;               /* Takes up 100% of the width to the right of the sidebar */
+    min-height: 100vh;
+    padding: 0;            /* Removes outer gap so the image touches the sidebar and top/right edges */
 }
 
-.main-header {
-    background-color: #ffffff;
-    padding: 30px 50px;
-    border-bottom: 1px solid #eef0f2;
+.main-header,
+.text-wrapper {
+    padding: 25px 35px;
 }
 
 .main-header h1 {
@@ -162,13 +159,11 @@ body {
 }
 
 #page-image {
-    width: 100vw;          /* Fills the container width (or set a fixed width like 400px) */
-    max-width: 500px;     /* Stops the image from getting too huge on wide screens */
-    height: 350px;        /* Forces every image to be the exact same height */
-    object-fit: cover;    /* Crops edges evenly instead of stretching/squishing the photo */
-    object-position: center; /* Keeps the center of the photo in view */
-    border-radius: 12px;  /* Optional: gives the image nice rounded corners */
-    display: block;       /* Removes tiny extra whitespace under the image */
+    width: 100%;           /* Full width to the right of the sidebar */
+    height: 50vh;          /* Exactly half the height of the screen */
+    object-fit: cover;     /* Scales & crops cleanly without stretching */
+    object-position: center;
+    display: block;
 }
 
 /* Make the I Wonder button completely invisible by default */
