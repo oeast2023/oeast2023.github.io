@@ -160,7 +160,7 @@ body {
 
 #page-image {
     width: 100%;           /* Full width to the right of the sidebar */
-    height: 50vh;          /* Exactly half the height of the screen */
+    height: 75vh;          /* Exactly half the height of the screen */
     object-fit: cover;     /* Scales & crops cleanly without stretching */
     object-position: center;
     display: block;
