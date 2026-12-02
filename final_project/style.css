@@ -162,7 +162,7 @@ body {
 }
 
 #page-image {
-    width: 100%;          /* Fills the container width (or set a fixed width like 400px) */
+    width: 300%;          /* Fills the container width (or set a fixed width like 400px) */
     max-width: 500px;     /* Stops the image from getting too huge on wide screens */
     height: 350px;        /* Forces every image to be the exact same height */
     object-fit: cover;    /* Crops edges evenly instead of stretching/squishing the photo */
