@@ -36,9 +36,18 @@ body {
 
 /* Sidebar Panel (Occupies exactly 20% viewport width) */
 .sidebar {
+    width: 20%;
+    background-color: var(--bg-sidebar);
+    color: var(--text-light);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 10;
     height: 100vh;
     overflow-y: auto;
-    flex-shrink: 0;        /* Stops the sidebar from getting squished */
+    flex-shrink: 0; 
 }
 
 .sidebar-title-wrapper {
@@ -90,9 +99,9 @@ body {
 /* Main Display Canvas (Occupies remaining 80% width) */
 .main-content {
     position: relative;
-    flex: 1;
-    height: 100vh;         /* Matches the viewport height */
-    overflow-y: auto;      /* Enables vertical scrolling whenever text goes past the bottom */
+    flex: 1;               /* Takes up 100% of the width to the right of the sidebar */
+    min-height: 100vh;
+    padding: 0;            /* Removes outer gap so the image touches the sidebar and top/right edges */
 }
 
 .main-header,
