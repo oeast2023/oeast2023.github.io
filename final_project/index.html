@@ -23,7 +23,16 @@
                 <button id="btn-rhode" class="nav-btn" onclick="updatePageContent('rhode')">Colossus of Rhodes?</button>
                 <button id="btn-wonder" class="nav-btn" onclick="updatePageContent('wonder')">I Wonder…</button>
             </nav>
-            <img src="map.jpg" alt="Sidebar decoration" class="sidebar-bottom-img" onclick="openImageModal(this.src)">
+            <div class="sidebar-map-wrapper">
+                <!-- Your US Map at the bottom of the sidebar -->
+                <img src="map.jpg" alt="US Map" class="sidebar-bottom-img" onclick="openImageModal(this.src)">
+                
+                <!-- Invisible hover hotspot positioned over South Dakota -->
+                <div class="sd-hotspot"></div>
+                
+                <!-- Glimmery question marks image that pops in on hover -->
+                <img src="question-mark.jpg" alt="Mystery in South Dakota" class="sd-glimmer-popup">
+            </div>
         </aside>
 
         <main class="main-content">

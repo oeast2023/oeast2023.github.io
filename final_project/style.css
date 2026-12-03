@@ -207,6 +207,55 @@ body {
     cursor: pointer;
 }
 
+.sidebar-map-wrapper {
+    position: relative;
+    margin-top: auto;        /* Keeps the whole map container pinned to the bottom of the sidebar */
+    width: 100%;
+    padding-top: 15px;
+}
+
+.sidebar-map-wrapper .sidebar-bottom-img {
+    margin-top: 0;           /* Wrapper handles the bottom spacing now */
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    display: block;
+    cursor: pointer;
+}
+
+.sd-hotspot {
+    position: absolute;
+    top: 34%;                /* Adjust % up/down to match South Dakota on your specific map image */
+    left: 41%;               /* Adjust % left/right to match South Dakota on your specific map image */
+    width: 13%;
+    height: 11%;
+    z-index: 5;
+    cursor: pointer;
+    /* Uncomment the line below temporarily if you want to see the red box while lining it up! */
+    /* background: rgba(255, 0, 0, 0.4); */
+}
+
+.sd-glimmer-popup {
+    position: absolute;
+    top: -15px;              /* Floats just above South Dakota */
+    left: 50%;
+    width: 95px;             /* Adjust size as needed */
+    height: auto;
+    pointer-events: none;    /* Prevents flickering when the mouse touches the popup */
+    z-index: 10;
+    
+    /* Hidden starting state */
+    opacity: 0;
+    transform: translateX(-50%) scale(0.4) translateY(15px);
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sd-hotspot:hover + .sd-glimmer-popup {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) translateY(0);
+    animation: glimmerShine 1.4s infinite alternate ease-in-out;
+}
+
 /* Fluid responsive mobile view constraints */
 @media (max-width: 900px) {
     .app-container { flex-direction: column; }
@@ -249,4 +298,19 @@ html, body {
 @keyframes popInImage {
     from { transform: scale(0.85); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes glimmerShine {
+    0% {
+        filter: brightness(1) drop-shadow(0 0 6px gold);
+        transform: translateX(-50%) scale(1) rotate(-3deg);
+    }
+    50% {
+        filter: brightness(1.6) drop-shadow(0 0 16px #fff3a1) drop-shadow(0 0 25px gold);
+        transform: translateX(-50%) scale(1.08) rotate(3deg);
+    }
+    100% {
+        filter: brightness(1.2) drop-shadow(0 0 10px #ffd700);
+        transform: translateX(-50%) scale(1.02) rotate(-2deg);
+    }
 }
