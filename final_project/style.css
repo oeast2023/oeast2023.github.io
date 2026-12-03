@@ -47,7 +47,8 @@ body {
     z-index: 10;
     height: 100vh;
     overflow-y: auto;
-    flex-shrink: 0; 
+    flex-shrink: 0;
+    box-sizing: border-box;
 }
 
 .sidebar-title-wrapper {
@@ -152,6 +153,15 @@ body {
     font-size: 1.1rem;
     line-height: 1.8;
     color: #55555d;
+}
+
+.sidebar-bottom-img {
+    margin-top: auto;        /* Pushes the image all the way to the bottom of the sidebar */
+    width: 100%;             /* Fits neatly inside the sidebar width */
+    max-height: 180px;       /* Adjust this height so it doesn't crowd your buttons */
+    object-fit: contain;     /* Keeps the whole picture visible without cropping (use 'cover' if it's a rectangular photo) */
+    padding-top: 15px;       /* Gives a little breathing room below the "I Wonder…" button */
+    display: block;
 }
 
 /* Fluid responsive mobile view constraints */
