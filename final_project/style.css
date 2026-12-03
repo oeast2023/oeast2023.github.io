@@ -231,16 +231,6 @@ body {
     cursor: pointer;
 }
 
-.sd-hotspot {
-    position: absolute;
-    top: 23.5%;              /* Exact top edge of South Dakota on your map */
-    left: 36.2%;             /* Exact left edge of South Dakota on your map */
-    width: 11.5%;            /* Matches South Dakota's width */
-    height: 11%;             /* Matches South Dakota's height */
-    z-index: 5;
-    cursor: pointer;
-}
-
 .sd-glimmer-popup {
     position: absolute;
     top: 8%;                 /* Floats right above/over South Dakota */
