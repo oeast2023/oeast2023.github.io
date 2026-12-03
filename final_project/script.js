@@ -76,6 +76,30 @@ function updatePageContent(pageKey) {
         pageImg.alt = selectedContent.alt || selectedContent.header;
     }
 
+    
+    const pyramidAudio = document.getElementById("pyramid-audio");
+    const audioBtn = document.getElementById("audio-toggle-btn");
+
+        if (pyramidAudio && audioBtn) {
+        if (pageKey === "pyramid") {
+            audioBtn.classList.add("visible");
+            pyramidAudio.currentTime = 0;
+            pyramidAudio.volume = 0.5;
+            pyramidAudio.play()
+                .then(() => {
+                    audioBtn.textContent = "⏸ Pause Music";
+                })
+                .catch(() => {
+                    // Fallback in case browser requires an extra click to start audio
+                    audioBtn.textContent = "▶ Play Music";
+                });
+        } else {
+            audioBtn.classList.remove("visible");
+            pyramidAudio.pause();
+            pyramidAudio.currentTime = 0;
+        }
+    }
+
     // 3. Clear active highlight from all sidebar buttons
     const buttons = document.querySelectorAll(".nav-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
@@ -86,6 +110,7 @@ function updatePageContent(pageKey) {
         activeTargetBtn.classList.add("active");
     }
 }
+
 
 /**
  * Restores everything back to the original starter view
@@ -104,6 +129,14 @@ function resetToHome() {
     if (pageImg) {
         pageImg.src = "peabody.png";
         pageImg.alt = "Mr. Peabody and Sherman";
+    }
+
+    const pyramidAudio = document.getElementById("pyramid-audio");
+    const audioBtn = document.getElementById("audio-toggle-btn");
+    if (audioBtn) audioBtn.classList.remove("visible");
+    if (pyramidAudio) {
+        pyramidAudio.pause();
+        pyramidAudio.currentTime = 0;
     }
 
     // Remove active highlight from all buttons
@@ -126,6 +159,20 @@ function closeImageModal() {
     if (modal) {
         modal.classList.remove("open");
         if (modalImg) modalImg.src = ""; // Resets the modal image
+    }
+}
+
+function togglePyramidAudio() {
+    const pyramidAudio = document.getElementById("pyramid-audio");
+    const audioBtn = document.getElementById("audio-toggle-btn");
+    if (!pyramidAudio || !audioBtn) return;
+
+    if (pyramidAudio.paused) {
+        pyramidAudio.play();
+        audioBtn.textContent = "⏸ Pause Music";
+    } else {
+        pyramidAudio.pause();
+        audioBtn.textContent = "▶ Play Music";
     }
 }
 

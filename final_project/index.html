@@ -29,6 +29,11 @@
         <main class="main-content">
             <header class="main-header">
                 <h1 id="page-header">The Council (us) Has Decided…Here Are Your New World Wonders!</h1>
+
+                <button id="audio-toggle-btn" class="audio-btn" onclick="togglePyramidAudio()">
+                    ⏸ Pause Music
+                </button>
+            </header>
             </header>
         
         <section class="content-section">
@@ -52,7 +57,7 @@
         </div>
     </div>
 
-
+    <audio id="pyramid-audio" src="pyramids.mp3" loop preload="auto"></audio>
     <script src="script.js"></script>
 </body>
 </html>
