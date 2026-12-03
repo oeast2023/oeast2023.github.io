@@ -110,3 +110,28 @@ function resetToHome() {
     const buttons = document.querySelectorAll(".nav-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
 }
+
+function openImageModal(imgSrc) {
+    const modal = document.getElementById("image-modal");
+    const modalImg = document.getElementById("modal-img");
+    if (modal && modalImg) {
+        modalImg.src = imgSrc;
+        modal.classList.add("open");
+    }
+}
+
+function closeImageModal() {
+    const modal = document.getElementById("image-modal");
+    const modalImg = document.getElementById("modal-img");
+    if (modal) {
+        modal.classList.remove("open");
+        if (modalImg) modalImg.src = ""; // Resets the modal image
+    }
+}
+
+// Optional: Allow pressing the Escape key to close the enlarged picture
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeImageModal();
+    }
+});
