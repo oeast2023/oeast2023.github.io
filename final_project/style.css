@@ -99,9 +99,9 @@ body {
 /* Main Display Canvas (Occupies remaining 80% width) */
 .main-content {
     position: relative;
-    flex: 1;               /* Takes up 100% of the width to the right of the sidebar */
-    min-height: 100vh;
-    padding: 0;            /* Removes outer gap so the image touches the sidebar and top/right edges */
+    flex: 1;
+    height: 100vh;         /* Matches the viewport height */
+    overflow-y: auto;      /* Enables vertical scrolling whenever text goes past the bottom */
 }
 
 .main-header,
