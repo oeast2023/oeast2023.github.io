@@ -162,6 +162,49 @@ body {
     object-fit: contain;     /* Keeps the whole picture visible without cropping (use 'cover' if it's a rectangular photo) */
     padding-top: 15px;       /* Gives a little breathing room below the "I Wonder…" button */
     display: block;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.sidebar-bottom-img:hover {
+    transform: scale(1.04); /* Slight zoom hint when hovered */
+}
+
+.image-modal {
+    display: none;                 /* Hidden by default */
+    position: fixed;
+    inset: 0;                      /* Covers the entire screen */
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 9999;                 /* Sits above everything on the page */
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    animation: fadeInModal 0.25s ease;
+}
+
+.image-modal.open {
+    display: flex;
+}
+
+.modal-img-content {
+    max-width: 85vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+    animation: popInImage 0.25s ease;
+}
+
+/* Close "X" button in the top-right corner */
+.close-modal-btn {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
 }
 
 /* Fluid responsive mobile view constraints */
@@ -196,4 +239,14 @@ html, body {
     margin: 0;
     padding: 0;
     height: 100%;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popInImage {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
 }
