@@ -23,16 +23,7 @@
                 <button id="btn-rhode" class="nav-btn" onclick="updatePageContent('rhode')">Colossus of Rhodes?</button>
                 <button id="btn-wonder" class="nav-btn" onclick="updatePageContent('wonder')">I Wonder…</button>
             </nav>
-            <div class="sidebar-map-wrapper">
-                <!-- Your US Map at the bottom of the sidebar -->
-                <img src="map.jpg" alt="US Map" class="sidebar-bottom-img" onclick="openImageModal(this.src)">
-                
-                <!-- Invisible hover hotspot positioned over South Dakota -->
-                <div class="sd-hotspot"></div>
-                
-                <!-- Glimmery question marks image that pops in on hover -->
-                <img src="question-mark.jpg" alt="Mystery in South Dakota" class="sd-glimmer-popup">
-            </div>
+            <img src="map.jpg" alt="Sidebar decoration" class="sidebar-bottom-img" onclick="openImageModal(this.src)">
         </aside>
 
         <main class="main-content">
@@ -54,7 +45,18 @@
 <div id="image-modal" class="image-modal" onclick="closeImageModal()">
         <span class="close-modal-btn">&times;</span>
         <img id="modal-img" class="modal-img-content" src="map.jpg" alt="Enlarged sidebar picture">
-    </div>
+</div>
+ <div class="modal-map-wrapper" onclick="event.stopPropagation()">
+            <img id="modal-img" class="modal-img-content" src="" alt="Enlarged US Map">
+            
+            <!-- Invisible hover hotspot over South Dakota on the enlarged map -->
+            <div class="sd-hotspot"></div>
+            
+            <!-- Glimmery question marks picture that pops in ONLY on the enlarged map -->
+            <img src="question-mark.jpg" alt="Mystery in South Dakota" class="sd-glimmer-popup">
+            </div>
+ </div>
+
 
     <script src="script.js"></script>
 </body>
