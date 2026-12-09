@@ -23,7 +23,7 @@ const pageData = {
    statue: {
        header: "Buc-ee's Statue",
        title: "All Hail the Beaver",
-       text: "<p>Zeus pales in comparison to this icon, hero, and masculine figure (he is even built like a Greek god). As Adam Levine once famously said, “That body of yours is absurd.” Buccee’s body isn’t the only ridiculously incredible aspect of him or his store; he also provides gasoline for your vehicles, food for your appetites, and even the ugliest Squishmellows you have ever seen of himself (what a narcissist).</p>",
+       text: "<p>Zeus pales in comparison to this icon, hero, and masculine figure (he is even built like a Greek god). As Adam Levine once famously said, “That body of yours is absurd.” Buc-ee’s body isn’t the only ridiculously incredible aspect of him or his store; he also provides gasoline for your vehicles, food for your appetites, and even the ugliest Squishmellows you have ever seen of himself (what a narcissist).</p>",
        image: "bucees.jpg",
        alt: "Buc-ee's Beaver Statue"
    },
