@@ -23,35 +23,35 @@ const pageData = {
    statue: {
        header: "Buc-ee's Statue",
        title: "All Hail the Beaver",
-       text: "<p>Write your Buc-ee's Statue description here...</p>",
+       text: "<p>Zeus pales in comparison to this icon, hero, and masculine figure (he is even built like a Greek god). As Adam Levine once famously said, “That body of yours is absurd.” Buccee’s body isn’t the only ridiculously incredible aspect of him or his store; he also provides gasoline for your vehicles, food for your appetites, and even the ugliest Squishmellows you have ever seen of himself (what a narcissist).</p>",
        image: "bucees.jpg",
        alt: "Buc-ee's Beaver Statue"
    },
    lighthouse: {
-       header: "Strollo’s Lighthouse",
+       header: "Stroll on Over",
        title: "About Strollo's Lighthouse",
-       text: "<p>Write your Strollo's Lighthouse description here...</p>",
+       text: "<p>Like a true beacon in the night, Strollo’s Lighthouse simply lights up our world, and it is too good not to share with others. Rather than the Lighthouse of Alexandria (boring), THIS Lighthouse can offer you both Italian ice and ice cream. Can’t you imagine yourself eating a scoop of rocky road in the lantern room? Whenever we have lost our way, Strollo’s lighthouse always guides us home.</p>",
        image: "lighthouse.jpg",
        alt: "Strollo's Lighthouse"
    },
    pirates: {
        header: "Disneyland’s Pirates of the Caribbean",
-       title: "Dead Men Tell No Tales",
-       text: "<p>Write your Pirates description here...</p>",
+       title: "The Skeletons are Real??",
+       text: "<p>Do you know the tale of Walt Disney’s frozen head? Real Walt heads know that he is not truly gone, as his head is preserved in a cryogenic vault under the Pirates of the Caribbean ride. Rumor has it the ride is scheduled to close for “extended refurbishment.” What type of refurbishment is unknown but, perhaps, Walt is finally ready to make his triumphant return. I, for one, will be first in line to witness it.</p>",
        image: "pirates.jpg",
        alt: "Pirates of the Caribbean ride"
    },
    rhode: {
        header: "Entire State of Rhode Island",
-       title: "The Ocean State",
-       text: "<p>Write your Rhode Island description here...</p>",
+       title: "The Ocean State (I think?)",
+       text: "<p>Neither of us has any ties or connections to Rhode Island besides Addie visiting once in 2023. Olivia didn’t even know where it was on the map. We hear the lobster is great this time of year!</p>",
        image: "rhode-island.jpg",
        alt: "Map of Rhode Island"
    },
    wonder: {
-       header: "I Wonder…",
-       title: "Deep Thoughts",
-       text: "<p>Write your I Wonder description here...</p>",
+       header: "Madagascar Mount Rushmore",
+       title: "From Theaters to Mountainsides",
+       text: "<p>Move over founding fathers! A new fearsome foursome is in town, and they like to move it move it. Who needs Mount Rushmore to represent the growth and preservation of our nation when it can instead display the faces of the hit 2005 movie Madagascar! Alex, Marty, Melman, and Gloria arguably accomplished more for our nation anyway. All hail the New York Giants!</p>",
        image: "wonder.jpg",
        alt: "I Wonder graphic"
    }
