@@ -257,7 +257,7 @@ document.addEventListener("keydown", function(event) {
     hard: 1500,
   };
 
-const PUZZLE_IMAGES = [
+const PUZZLE_IMAGES = new Array(
     // Easy
     "https://upload.wikimedia.org/wikipedia/commons/e/e0/Bass_Pro_Pyramid.png",
     "https://upload.wikimedia.org/wikipedia/commons/1/18/The_Pyramid_Memphis_Tennessee.jpg",
@@ -270,7 +270,7 @@ const PUZZLE_IMAGES = [
     "https://upload.wikimedia.org/wikipedia/commons/6/6f/Memphis_Pyramid_at_Dusk.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/f/fe/Memphis_Pyramid_Night_Lights.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/0/07/Bass_Pro_Shops_Memphis_Pyramid_Aerial.jpg",
-  ];
+);
 
   const IMAGE_INDEX_BY_LEVEL = {
     easy: new Array(0, 1, 2),
