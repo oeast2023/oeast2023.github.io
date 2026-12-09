@@ -80,29 +80,41 @@ function updatePageContent(pageKey) {
    }
 
 
-   // 3. Play music & show control button ONLY on Bass Pro Pyramid
-   const pyramidAudio = document.getElementById("pyramid-audio");
-   const audioBtn = document.getElementById("audio-toggle-btn");
+    // 3. Play music & show control buttons ONLY on Bass Pro Pyramid
+    const pyramidAudio = document.getElementById("pyramid-audio");
+    const audioBtn = document.getElementById("audio-toggle-btn");
+    const gameBtn = document.getElementById("game-toggle-btn");
+    const gameWrapper = document.getElementById("pyramid-game-wrapper");
 
+    if (pageKey === "pyramid") {
+        if (gameBtn) {
+            gameBtn.style.display = "inline-block";
+            gameBtn.textContent = "🧩 Play Puzzle";
+        }
+        if (gameWrapper) gameWrapper.style.display = "none";
 
-   if (pyramidAudio && audioBtn) {
-       if (pageKey === "pyramid") {
-           audioBtn.style.display = "inline-block";
-           pyramidAudio.currentTime = 0;
-           pyramidAudio.volume = 0.5;
-           pyramidAudio.play()
-               .then(() => {
-                   audioBtn.textContent = "⏸ Pause Music";
-               })
-               .catch(() => {
-                   audioBtn.textContent = "▶ Play Music";
-               });
-       } else {
-           audioBtn.style.display = "none";
-           pyramidAudio.pause();
-           pyramidAudio.currentTime = 0;
-       }
-   }
+        if (pyramidAudio && audioBtn) {
+            audioBtn.style.display = "inline-block";
+            pyramidAudio.currentTime = 0;
+            pyramidAudio.volume = 0.5;
+            pyramidAudio.play()
+                .then(() => {
+                    audioBtn.textContent = "⏸ Pause Music";
+                })
+                .catch(() => {
+                    audioBtn.textContent = "▶ Play Music";
+                });
+        }
+    } else {
+        if (gameBtn) gameBtn.style.display = "none";
+        if (gameWrapper) gameWrapper.style.display = "none";
+        if (audioBtn) audioBtn.style.display = "none";
+        if (pyramidAudio) {
+            pyramidAudio.pause();
+            pyramidAudio.currentTime = 0;
+        }
+    }
+
 
 
    // 4. Trigger special animation ONLY when "I Wonder…" is clicked & scroll to top
@@ -129,6 +141,22 @@ function updatePageContent(pageKey) {
    if (activeTargetBtn) {
        activeTargetBtn.classList.add("active");
    }
+}
+
+// Toggles the Sliding Puzzle inline below the Bass Pro Pyramid text
+function togglePyramidGame() {
+    const gameWrapper = document.getElementById("pyramid-game-wrapper");
+    const gameBtn = document.getElementById("game-toggle-btn");
+    if (!gameWrapper || !gameBtn) return;
+
+    if (gameWrapper.style.display === "none") {
+        gameWrapper.style.display = "flex";
+        gameBtn.textContent = "✖ Close Puzzle";
+        gameWrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else {
+        gameWrapper.style.display = "none";
+        gameBtn.textContent = "🧩 Play Puzzle";
+    }
 }
 
 
@@ -178,6 +206,11 @@ function resetToHome() {
        pyramidAudio.pause();
        pyramidAudio.currentTime = 0;
    }
+    const gameBtn = document.getElementById("game-toggle-btn");
+    const gameWrapper = document.getElementById("pyramid-game-wrapper");
+    if (gameBtn) gameBtn.style.display = "none";
+    if (gameWrapper) gameWrapper.style.display = "none";
+
 
 
    const mainContent = document.querySelector(".main-content");
@@ -185,6 +218,12 @@ function resetToHome() {
        mainContent.classList.remove("wonder-animation");
        mainContent.scrollTop = 0;
    }
+
+    const gameBtn = document.getElementById("game-toggle-btn");
+    const gameWrapper = document.getElementById("pyramid-game-wrapper");
+    if (gameBtn) gameBtn.style.display = "none";
+    if (gameWrapper) gameWrapper.style.display = "none";
+
 
 
    // Remove active highlight from all buttons
