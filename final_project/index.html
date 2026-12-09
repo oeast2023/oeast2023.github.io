@@ -23,6 +23,9 @@
                 <button id="btn-rhode" class="nav-btn" onclick="updatePageContent('rhode')">Entire State of Rhode Island</button>
                 <button id="btn-wonder" class="nav-btn" onclick="updatePageContent('wonder')">I Wonder…</button>
             </nav>
+
+            <!-- Map pinned to the bottom INSIDE the sidebar -->
+            <img src="map.jpg" alt="US Map" class="sidebar-bottom-img" onclick="openImageModal(this.src)">
         </aside>
 
         <main class="main-content">
@@ -47,103 +50,23 @@
         </main>
     </div>
 
-    <!-- Audio track for Bass Pro Pyramid (make sure filename matches your folder!) -->
-    <audio id="pyramid-audio" src="pyramids.mp3" loop preload="auto"></audio>
-
-          <!-- Map at the bottom of the sidebar (click to expand) -->
-      <div class="sidebar-map-box">
-        <button
-          type="button"
-          class="map-preview-btn"
-          id="openMapModalBtn"
-          aria-label="Click to make the map bigger"
-        >
-          <img src="map.jpg" alt="Map of The New Seven Wonders of the World" />
-          <span class="map-expand-hint">Click to enlarge map</span>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="main-content">
-      <!-- Homescreen View -->
-      <section class="view is-visible" id="homeView" aria-labelledby="mainTitle">
-        <header class="hero-header">
-          <h1 id="mainTitle">The New Seven Wonders of the World</h1>
-          <p class="hero-subtitle">
-            Explore all eight featured destinations using the sidebar buttons, or hover over
-            Mount Rushmore on the map to reveal its hidden star.
-          </p>
-        </header>
-
-        <div class="interactive-map-card">
-          <div class="map-stage">
-            <img src="map.jpg" alt="Interactive Map" />
-
-            <!-- Hidden star over Mount Rushmore until hovered -->
-            <button
-              type="button"
-              class="rushmore-hotspot"
-              id="rushmoreHotspot"
-              aria-label="Mount Rushmore"
-            >
-              <span class="rushmore-label">Mount Rushmore</span>
-              <span class="rushmore-star" aria-hidden="true">★</span>
-            </button>
-          </div>
-          <p class="map-caption">
-            Tip: Hover over Mount Rushmore in western South Dakota to reveal a star, or click
-            the map thumbnail at the bottom of the sidebar to view it larger.
-          </p>
+    <!-- Full-screen Lightbox Modal with South Dakota Hover Mystery -->
+    <div id="image-modal" class="image-modal" onclick="closeImageModal()">
+        <span class="close-modal-btn">&times;</span>
+        
+        <div class="modal-map-wrapper" onclick="event.stopPropagation()">
+            <img id="modal-img" class="modal-img-content" src="" alt="Enlarged US Map">
+            
+            <!-- Invisible hover hotspot over South Dakota -->
+            <div class="sd-hotspot"></div>
+            
+            <!-- Glimmery question marks picture that pops in on hover -->
+            <img src="question-mark.jpg" alt="Mystery in South Dakota" class="sd-glimmer-popup">
         </div>
-      </section>
-
-      <!-- Individual Location Detail View -->
-      <section class="view" id="detailView" aria-live="polite">
-        <button type="button" class="back-btn" id="backToHomeBtn">
-          ← Back to Homescreen
-        </button>
-
-        <article class="detail-card">
-          <span class="detail-badge" id="detailBadge">Location #1</span>
-          <h2 id="detailTitle">Location Title</h2>
-          <p class="detail-region" id="detailRegion">Region</p>
-          <p class="detail-description" id="detailDescription">Description</p>
-          <button type="button" class="enlarge-from-detail-btn" id="detailMapBtn">
-            View Full-Size Map
-          </button>
-        </article>
-      </section>
-    </main>
-  </div>
-
-  <!-- Enlarged Map Modal -->
-  <div
-    class="map-modal"
-    id="mapModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle"
-    hidden
-  >
-    <div class="map-modal-backdrop" id="mapModalBackdrop"></div>
-    <div class="map-modal-content">
-      <div class="map-modal-header">
-        <h2 id="modalTitle">The New Seven Wonders of the World — Map</h2>
-        <button
-          type="button"
-          class="close-modal-btn"
-          id="closeMapModalBtn"
-          aria-label="Close enlarged map"
-        >
-          ✕
-        </button>
-      </div>
-      <div class="map-modal-body">
-        <img src="map.jpg" alt="Enlarged Map of The New Seven Wonders of the World" />
-      </div>
     </div>
-  </div>
+
+    <!-- Audio track for Bass Pro Pyramid -->
+    <audio id="pyramid-audio" src="pyramids.mp3" loop preload="auto"></audio>
 
     <script src="script.js"></script>
 </body>

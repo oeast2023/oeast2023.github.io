@@ -149,10 +149,10 @@ function resetToHome() {
         <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
     `;
 
-    // Restore the original home image
+    // Restore the original home image (matches peabody.jpg in index.html)
     const pageImg = document.getElementById("page-image");
     if (pageImg) {
-        pageImg.src = "peabody.png";
+        pageImg.src = "peabody.jpg";
         pageImg.alt = "Mr. Peabody and Sherman";
     }
 
@@ -176,53 +176,33 @@ function resetToHome() {
     buttons.forEach(btn => btn.classList.remove("active"));
 }
 
-function openMapModal() {
- mapModal.hidden = false;
- closeMapModalBtn.focus();
+/**
+ * Enlarges the sidebar map in a pop-up modal
+ */
+function openImageModal(imgSrc) {
+    const modal = document.getElementById("image-modal");
+    const modalImg = document.getElementById("modal-img");
+    if (modal && modalImg) {
+        modalImg.src = imgSrc;
+        modal.classList.add("open");
+    }
 }
 
-
-function closeMapModal() {
- mapModal.hidden = true;
- openMapModalBtn.focus();
+/**
+ * Closes the enlarged pop-up map
+ */
+function closeImageModal() {
+    const modal = document.getElementById("image-modal");
+    const modalImg = document.getElementById("modal-img");
+    if (modal) {
+        modal.classList.remove("open");
+        if (modalImg) modalImg.src = "";
+    }
 }
 
-
-homeBtn.addEventListener("click", showHomescreen);
-backToHomeBtn.addEventListener("click", showHomescreen);
-
-
-locButtons.forEach((btn) => {
- btn.addEventListener("click", () => showLocation(btn.dataset.location));
+// Allow pressing Escape to close the pop-up map
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeImageModal();
+    }
 });
-
-
-// Mount Rushmore hover and focus interaction
-if (rushmoreHotspot) {
- const showRushmoreStar = () => rushmoreHotspot.classList.add("is-hovered");
- const hideRushmoreStar = () => rushmoreHotspot.classList.remove("is-hovered");
-
-
- rushmoreHotspot.addEventListener("pointerenter", showRushmoreStar);
- rushmoreHotspot.addEventListener("pointerleave", hideRushmoreStar);
- rushmoreHotspot.addEventListener("focusin", showRushmoreStar);
- rushmoreHotspot.addEventListener("focusout", hideRushmoreStar);
- rushmoreHotspot.addEventListener("click", () => {
-   rushmoreHotspot.classList.toggle("is-hovered");
- });
-}
-
-
-// Enlarge map modal controls
-openMapModalBtn.addEventListener("click", openMapModal);
-detailMapBtn.addEventListener("click", openMapModal);
-closeMapModalBtn.addEventListener("click", closeMapModal);
-mapModalBackdrop.addEventListener("click", closeMapModal);
-
-
-document.addEventListener("keydown", (event) => {
- if (event.key === "Escape" && !mapModal.hidden) {
-   closeMapModal();
- }
-});
-
