@@ -175,3 +175,54 @@ function resetToHome() {
     const buttons = document.querySelectorAll(".nav-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
 }
+
+function openMapModal() {
+ mapModal.hidden = false;
+ closeMapModalBtn.focus();
+}
+
+
+function closeMapModal() {
+ mapModal.hidden = true;
+ openMapModalBtn.focus();
+}
+
+
+homeBtn.addEventListener("click", showHomescreen);
+backToHomeBtn.addEventListener("click", showHomescreen);
+
+
+locButtons.forEach((btn) => {
+ btn.addEventListener("click", () => showLocation(btn.dataset.location));
+});
+
+
+// Mount Rushmore hover and focus interaction
+if (rushmoreHotspot) {
+ const showRushmoreStar = () => rushmoreHotspot.classList.add("is-hovered");
+ const hideRushmoreStar = () => rushmoreHotspot.classList.remove("is-hovered");
+
+
+ rushmoreHotspot.addEventListener("pointerenter", showRushmoreStar);
+ rushmoreHotspot.addEventListener("pointerleave", hideRushmoreStar);
+ rushmoreHotspot.addEventListener("focusin", showRushmoreStar);
+ rushmoreHotspot.addEventListener("focusout", hideRushmoreStar);
+ rushmoreHotspot.addEventListener("click", () => {
+   rushmoreHotspot.classList.toggle("is-hovered");
+ });
+}
+
+
+// Enlarge map modal controls
+openMapModalBtn.addEventListener("click", openMapModal);
+detailMapBtn.addEventListener("click", openMapModal);
+closeMapModalBtn.addEventListener("click", closeMapModal);
+mapModalBackdrop.addEventListener("click", closeMapModal);
+
+
+document.addEventListener("keydown", (event) => {
+ if (event.key === "Escape" && !mapModal.hidden) {
+   closeMapModal();
+ }
+});
+
