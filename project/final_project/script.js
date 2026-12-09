@@ -44,7 +44,7 @@ const pageData = {
    rhode: {
        header: "Entire State of Rhode Island",
        title: "The Ocean State (I think?)",
-       text: "<p>Neither of us has any ties or connections to Rhode Island besides Addie visiting once in 2023. Olivia didn’t even know where it was on the map. We hear the lobster is great this time of year!</p>",
+       text: "<p>Neither of us have any ties or connections to Rhode Island besides Addie visiting once in 2023. Olivia didn’t even know where it was on the map. We hear the lobster is great this time of year!</p>",
        image: "rhode-island.jpg",
        alt: "Map of Rhode Island"
    },
@@ -156,9 +156,8 @@ function resetToHome() {
    document.getElementById("page-header").textContent = "The Council (us) Has Decided…Here Are Your New World Wonders!";
   
    document.getElementById("dynamic-text").innerHTML = `
-       <h2>What is a wonder</h2>
-       <p>Wow I’m talking about a wonder...</p>
-       <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
+       <h2>Have You Ever Wondered About the 7 Wonders?</h2>
+       <p>Aren’t you tired of the same boring 7 ancient wonders of the world? Those are soooo 2nd Century BC. We present to you our new and improved version, fit with delicious destinations, spooky spectacles, and Buc-ee the Beaver himself. Travel with us across the US as we show you where the real wonders are!</p>
    `;
 
 
