@@ -238,13 +238,14 @@ html, body {
 /* Enlarged Hover Hotspot Over South Dakota */
 .sd-hotspot {
     position: absolute;
-    top: 19%;
-    left: 33%;
-    width: 18%;
-    height: 19%;
+    top: 23.5%;              /* Shifted down to match the tighter box */
+    left: 36.5%;             /* Shifted right to stay centered on South Dakota */
+    width: 11%;              /* Smaller width (down from 18%) */
+    height: 10%;             /* Smaller height (down from 19%) */
     z-index: 5;
     cursor: pointer;
 }
+
 
 /* Glimmery Question Marks Popup */
 .sd-glimmer-popup {
