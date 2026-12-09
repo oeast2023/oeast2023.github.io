@@ -57,65 +57,87 @@ const pageData = {
    }
 };
 
+
 function updatePageContent(pageKey) {
    const selectedContent = pageData[pageKey];
    if (!selectedContent) return;
 
-   document.getElementById("page-header").textContent = selectedContent.header;
-   document.getElementById("dynamic-text").innerHTML = `<h2>${selectedContent.title}</h2>${selectedContent.text}`;
 
+   // 1. Swap header and text content
+   document.getElementById("page-header").textContent = selectedContent.header;
+  
+   document.getElementById("dynamic-text").innerHTML = `
+       <h2>${selectedContent.title}</h2>
+       ${selectedContent.text}
+   `;
+
+
+   // 2. Swap the image and alt text
    const pageImg = document.getElementById("page-image");
    if (pageImg && selectedContent.image) {
        pageImg.src = selectedContent.image;
        pageImg.alt = selectedContent.alt || selectedContent.header;
    }
 
+
+   // 3. Play music & show control button ONLY on Bass Pro Pyramid
    const pyramidAudio = document.getElementById("pyramid-audio");
    const audioBtn = document.getElementById("audio-toggle-btn");
-   const gameBtn = document.getElementById("game-toggle-btn");
-   const puzzleBox = document.getElementById("pyramid-puzzle-box");
 
-   if (pageKey === "pyramid") {
-       if (gameBtn) {
-           gameBtn.style.display = "inline-block";
-           gameBtn.textContent = "🧩 Play Puzzle";
-       }
-       if (puzzleBox) puzzleBox.style.display = "none";
-       if (pyramidAudio && audioBtn) {
+
+   if (pyramidAudio && audioBtn) {
+       if (pageKey === "pyramid") {
            audioBtn.style.display = "inline-block";
            pyramidAudio.currentTime = 0;
            pyramidAudio.volume = 0.5;
            pyramidAudio.play()
-               .then(() => { audioBtn.textContent = "⏸ Pause Music"; })
-               .catch(() => { audioBtn.textContent = "▶ Play Music"; });
-       }
-   } else {
-       if (gameBtn) gameBtn.style.display = "none";
-       if (puzzleBox) puzzleBox.style.display = "none";
-       if (audioBtn) audioBtn.style.display = "none";
-       if (pyramidAudio) {
+               .then(() => {
+                   audioBtn.textContent = "⏸ Pause Music";
+               })
+               .catch(() => {
+                   audioBtn.textContent = "▶ Play Music";
+               });
+       } else {
+           audioBtn.style.display = "none";
            pyramidAudio.pause();
            pyramidAudio.currentTime = 0;
        }
    }
 
+
+   // 4. Trigger special animation ONLY when "I Wonder…" is clicked & scroll to top
    const mainContent = document.querySelector(".main-content");
    if (mainContent) {
        mainContent.classList.remove("wonder-animation");
        void mainContent.offsetWidth;
-       if (pageKey === "wonder") mainContent.classList.add("wonder-animation");
+
+
+       if (pageKey === "wonder") {
+           mainContent.classList.add("wonder-animation");
+       }
        mainContent.scrollTop = 0;
    }
 
-   document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+
+   // 5. Clear active highlight from all sidebar buttons
+   const buttons = document.querySelectorAll(".nav-btn");
+   buttons.forEach(btn => btn.classList.remove("active"));
+
+
+   // 6. Highlight the clicked button
    const activeTargetBtn = document.getElementById(`btn-${pageKey}`);
-   if (activeTargetBtn) activeTargetBtn.classList.add("active");
+   if (activeTargetBtn) {
+       activeTargetBtn.classList.add("active");
+   }
 }
 
+
+// Toggles Play/Pause when the visitor clicks the button
 function togglePyramidAudio() {
    const pyramidAudio = document.getElementById("pyramid-audio");
    const audioBtn = document.getElementById("audio-toggle-btn");
    if (!pyramidAudio || !audioBtn) return;
+
 
    if (pyramidAudio.paused) {
        pyramidAudio.play();
@@ -126,28 +148,37 @@ function togglePyramidAudio() {
    }
 }
 
+
+/**
+* Restores everything back to the original starter view
+*/
 function resetToHome() {
    document.getElementById("page-header").textContent = "The Council (us) Has Decided…Here Are Your New World Wonders!";
-   document.getElementById("dynamic-text").innerHTML = `<h2>What is a wonder</h2><p>Wow I’m talking about a wonder...</p><p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>`;
+  
+   document.getElementById("dynamic-text").innerHTML = `
+       <h2>What is a wonder</h2>
+       <p>Wow I’m talking about a wonder...</p>
+       <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
+   `;
 
+
+   // Restore the original home image (matches peabody.jpg in index.html)
    const pageImg = document.getElementById("page-image");
    if (pageImg) {
        pageImg.src = "peabody.jpg";
        pageImg.alt = "Mr. Peabody and Sherman";
    }
 
+
+   // Hide the audio button and stop the music when returning Home
    const pyramidAudio = document.getElementById("pyramid-audio");
    const audioBtn = document.getElementById("audio-toggle-btn");
-   const gameBtn = document.getElementById("game-toggle-btn");
-   const puzzleBox = document.getElementById("pyramid-puzzle-box");
-
    if (audioBtn) audioBtn.style.display = "none";
-   if (gameBtn) gameBtn.style.display = "none";
-   if (puzzleBox) puzzleBox.style.display = "none";
    if (pyramidAudio) {
        pyramidAudio.pause();
        pyramidAudio.currentTime = 0;
    }
+
 
    const mainContent = document.querySelector(".main-content");
    if (mainContent) {
@@ -155,9 +186,16 @@ function resetToHome() {
        mainContent.scrollTop = 0;
    }
 
-   document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+
+   // Remove active highlight from all buttons
+   const buttons = document.querySelectorAll(".nav-btn");
+   buttons.forEach(btn => btn.classList.remove("active"));
 }
 
+
+/**
+* Enlarges the sidebar map in a pop-up modal
+*/
 function openImageModal(imgSrc) {
    const modal = document.getElementById("image-modal");
    const modalImg = document.getElementById("modal-img");
@@ -167,6 +205,10 @@ function openImageModal(imgSrc) {
    }
 }
 
+
+/**
+* Closes the enlarged pop-up map
+*/
 function closeImageModal() {
    const modal = document.getElementById("image-modal");
    const modalImg = document.getElementById("modal-img");
@@ -176,6 +218,10 @@ function closeImageModal() {
    }
 }
 
+
+// Allow pressing Escape to close the pop-up map
 document.addEventListener("keydown", function(event) {
-   if (event.key === "Escape") closeImageModal();
+   if (event.key === "Escape") {
+       closeImageModal();
+   }
 });

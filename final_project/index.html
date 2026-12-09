@@ -8,6 +8,7 @@
 </head>
 <body>
 
+
    <div class="app-container">
        <aside class="sidebar">
            <div class="sidebar-title-wrapper" onclick="resetToHome()">
@@ -24,25 +25,23 @@
                <button id="btn-wonder" class="nav-btn" onclick="updatePageContent('wonder')">I Wonder…</button>
            </nav>
 
+
            <!-- Map pinned to the bottom INSIDE the sidebar -->
            <img src="map.jpg" alt="US Map" class="sidebar-bottom-img" onclick="openImageModal(this.src)">
        </aside>
 
+
        <main class="main-content">
            <img id="page-image" src="peabody.jpg" alt="Mr. Peabody and Sherman">
+
 
            <header class="main-header">
                <h1 id="page-header">The Council (us) Has Decided…Here Are Your New World Wonders!</h1>
               
-               <!-- Action buttons row (hidden until Bass Pro Pyramid is opened) -->
-               <div class="pyramid-controls">
-                   <button id="audio-toggle-btn" class="audio-btn" style="display: none;" onclick="togglePyramidAudio()">
-                       ⏸ Pause Music
-                   </button>
-                   <button id="game-toggle-btn" class="audio-btn" style="display: none;" onclick="togglePyramidGame()">
-                       🧩 Play Puzzle
-                   </button>
-               </div>
+               <!-- Audio control button (hidden until Bass Pro Pyramid is opened) -->
+               <button id="audio-toggle-btn" class="audio-btn" style="display: none;" onclick="togglePyramidAudio()">
+                   ⏸ Pause Music
+               </button>
            </header>
       
            <section class="content-section">
@@ -51,30 +50,10 @@
                    <p>Wow I’m talking about a wonder...</p>
                    <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
                </div>
-
-               <!-- Inline Bass Pro Pyramid Sliding Puzzle (hidden until Play Puzzle is clicked) -->
-               <div id="pyramid-puzzle-box" class="puzzle-box" style="display: none;">
-                   <div class="puzzle-top-bar">
-                       <h3>Bass Pro Pyramid Puzzle</h3>
-                       <span id="puzzle-moves" class="puzzle-badge">Moves: 0</span>
-                   </div>
-
-                   <div class="puzzle-toolbar">
-                       <button type="button" class="puzzle-btn active-diff" id="diff-3" onclick="setPuzzleSize(3)">Easy (3×3)</button>
-                       <button type="button" class="puzzle-btn" id="diff-4" onclick="setPuzzleSize(4)">Medium (4×4)</button>
-                       <button type="button" class="puzzle-btn" id="diff-5" onclick="setPuzzleSize(5)">Hard (5×5)</button>
-                       <button type="button" class="puzzle-btn puzzle-shuffle" onclick="initPyramidPuzzle()">↻ Shuffle</button>
-                   </div>
-
-                   <p id="puzzle-win-msg" class="puzzle-win-msg" style="display: none;">
-                       🎉 You solved the Bass Pro Pyramid!
-                   </p>
-
-                   <div id="puzzle-board" class="puzzle-board"></div>
-               </div>
            </section>
        </main>
    </div>
+
 
    <!-- Full-screen Lightbox Modal with South Dakota Hover Mystery -->
    <div id="image-modal" class="image-modal" onclick="closeImageModal()">
@@ -91,10 +70,11 @@
        </div>
    </div>
 
+
    <!-- Audio track for Bass Pro Pyramid -->
    <audio id="pyramid-audio" src="pyramids.mp3" loop preload="auto"></audio>
 
-  <script src="script.js"></script>
-    <script src="puzzle.js"></script>
+
+   <script src="script.js"></script>
 </body>
 </html>
