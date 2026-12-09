@@ -88,7 +88,7 @@ function updatePageContent(pageKey) {
             gameBtn.textContent = "🧩 Play Puzzle";
         }
         if (gameWrapper) {
-            gameWrapper.style.display = "none"; // Keeps game closed until button is clicked
+            gameWrapper.style.display = "none";
         }
         if (pyramidAudio && audioBtn) {
             audioBtn.style.display = "inline-block";
@@ -297,7 +297,8 @@ document.addEventListener("keydown", function(event) {
     const neighbors = [];
     if (row > 0) neighbors.push(index - n);
     if (row < n - 1) neighbors.push(index + n);
-if (col > 0) neighbors.push(index - 1);
+    if (col > 0) neighbors.push(index - 1);
+Use code with caution.
 if (col < n - 1) neighbors.push(index + 1);
 return neighbors;
 }
