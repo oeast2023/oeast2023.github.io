@@ -1,8 +1,8 @@
 const pageData = {
    pyramid: {
        header: "Bass Pro Pyramid",
-       title: "About the Pyramid",
-       text: "<p>Write your Bass Pro Pyramid description here...</p>",
+       title: "32 Stories of Glory",
+       text: "<p>Swap out mummies for merchandise and head over to the tenth-tallest pyramid in the world, the Bass Pro Pyramid. As one of the top ten tallest pyramids in the world, this modern take on the Great Pyramid of Giza is undoubtedly even greater. Cleopatra could never have provided bait and a boat. If you are traveling from over yonder to come and see this magnificent sight, you are in luck! You can even stay at the hotel in the pyramid called the Big Cypress Lodge. Big and Cypress-y it is indeed!</p>",
        image: "pyramid.jpg",
        alt: "Bass Pro Shops Pyramid"
    },
