@@ -47,17 +47,75 @@
         </main>
     </div>
 
-    <div id="image-modal" class="image-modal" onclick="closeImageModal()">
-        <span class="close-modal-btn">&times;</span>
+     <!-- Map at the bottom of the sidebar (click to expand) -->
+     <div class="sidebar-map-box">
+       <button
+         type="button"
+         class="map-preview-btn"
+         id="openMapModalBtn"
+         aria-label="Click to make the map bigger"
+       >
+         <img src="map.jpg" alt="Map of The New Seven Wonders of the World" />
+         <span class="map-expand-hint">Click to enlarge map</span>
+       </button>
+     </div>
+   </aside>
 
-        <div class="modal-map-wrapper" onclick="event.stopPropagation()">
-            <img id="modal-img" class="modal-img-content" src="" alt="Enlarged US Map">
-            <div class="sd-hotspot"></div>
-            <img src="question-mark.jpg" alt="Mystery in South Dakota" class="sd-glimmer-popup">
-        </div>
-    </div>
 
-    <audio id="pyramid-audio" src="pyramids.mp3" loop preload="auto"></audio>
-    <script src="script.js"></script>
+   <!-- Main Content Area -->
+   <main class="main-content">
+     <!-- Homescreen View -->
+     <section class="view is-visible" id="homeView" aria-labelledby="mainTitle">
+       <header class="hero-header">
+         <h1 id="mainTitle">The New Seven Wonders of the World</h1>
+         <p class="hero-subtitle">
+           Explore all eight featured destinations using the sidebar buttons, or hover over
+           Mount Rushmore on the map to reveal its hidden star.
+         </p>
+       </header>
+
+
+       <div class="interactive-map-card">
+         <div class="map-stage">
+           <img src="map.jpg" alt="Interactive Map" />
+
+
+           <!-- Hidden star over Mount Rushmore until hovered -->
+           <button
+             type="button"
+             class="rushmore-hotspot"
+             id="rushmoreHotspot"
+             aria-label="Mount Rushmore"
+           >
+             <span class="rushmore-label">Mount Rushmore</span>
+             <span class="rushmore-star" aria-hidden="true">★</span>
+           </button>
+         </div>
+         <p class="map-caption">
+           Tip: Hover over Mount Rushmore in western South Dakota to reveal a star, or click
+           the map thumbnail at the bottom of the sidebar to view it larger.
+         </p>
+       </div>
+     </section>
+
+
+     <!-- Individual Location Detail View -->
+     <section class="view" id="detailView" aria-live="polite">
+       <button type="button" class="back-btn" id="backToHomeBtn">
+         ← Back to Homescreen
+       </button>
+
+
+       <article class="detail-card">
+         <span class="detail-badge" id="detailBadge">Location #1</span>
+         <h2 id="detailTitle">Location Title</h2>
+         <p class="detail-region" id="detailRegion">Region</p>
+         <p class="detail-description" id="detailDescription">Description</p>
+         <button type="button" class="enlarge-from-detail-btn" id="detailMapBtn">
+           View Full-Size Map
+         </button>
+       </article>
+
+
 </body>
 </html>

@@ -144,24 +144,6 @@ function resetToHome() {
     buttons.forEach(btn => btn.classList.remove("active"));
 }
 
-function openImageModal(imgSrc) {
-    const modal = document.getElementById("image-modal");
-    const modalImg = document.getElementById("modal-img");
-    if (modal && modalImg) {
-        modalImg.src = imgSrc;
-        modal.classList.add("open");
-    }
-}
-
-function closeImageModal() {
-    const modal = document.getElementById("image-modal");
-    const modalImg = document.getElementById("modal-img");
-    if (modal) {
-        modal.classList.remove("open");
-        if (modalImg) modalImg.src = ""; // Resets the modal image
-    }
-}
-
 function togglePyramidAudio() {
     const pyramidAudio = document.getElementById("pyramid-audio");
     const audioBtn = document.getElementById("audio-toggle-btn");
@@ -175,6 +157,57 @@ function togglePyramidAudio() {
         audioBtn.textContent = "▶ Play Music";
     }
 }
+
+function openMapModal() {
+ mapModal.hidden = false;
+ closeMapModalBtn.focus();
+}
+
+
+function closeMapModal() {
+ mapModal.hidden = true;
+ openMapModalBtn.focus();
+}
+
+
+homeBtn.addEventListener("click", showHomescreen);
+backToHomeBtn.addEventListener("click", showHomescreen);
+
+
+locButtons.forEach((btn) => {
+ btn.addEventListener("click", () => showLocation(btn.dataset.location));
+});
+
+
+// Mount Rushmore hover and focus interaction
+if (rushmoreHotspot) {
+ const showRushmoreStar = () => rushmoreHotspot.classList.add("is-hovered");
+ const hideRushmoreStar = () => rushmoreHotspot.classList.remove("is-hovered");
+
+
+ rushmoreHotspot.addEventListener("pointerenter", showRushmoreStar);
+ rushmoreHotspot.addEventListener("pointerleave", hideRushmoreStar);
+ rushmoreHotspot.addEventListener("focusin", showRushmoreStar);
+ rushmoreHotspot.addEventListener("focusout", hideRushmoreStar);
+ rushmoreHotspot.addEventListener("click", () => {
+   rushmoreHotspot.classList.toggle("is-hovered");
+ });
+}
+
+
+// Enlarge map modal controls
+openMapModalBtn.addEventListener("click", openMapModal);
+detailMapBtn.addEventListener("click", openMapModal);
+closeMapModalBtn.addEventListener("click", closeMapModal);
+mapModalBackdrop.addEventListener("click", closeMapModal);
+
+
+document.addEventListener("keydown", (event) => {
+ if (event.key === "Escape" && !mapModal.hidden) {
+   closeMapModal();
+ }
+});
+
 
 // Optional: Allow pressing the Escape key to close the enlarged picture
 document.addEventListener("keydown", function(event) {
