@@ -47,6 +47,27 @@
                     <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
                 </div>
             </section>
+ <div class="interactive-map-card">
+         <div class="map-stage">
+           <img src="map.jpg" alt="Interactive Map" />
+
+
+           <!-- Hidden star over Mount Rushmore until hovered -->
+           <button
+             type="button"
+             class="rushmore-hotspot"
+             id="rushmoreHotspot"
+             aria-label="Mount Rushmore"
+           >
+             <span class="rushmore-label">Mount Rushmore</span>
+             <span class="rushmore-star" aria-hidden="true">★</span>
+           </button>
+         </div>
+         <p class="map-caption">
+           Tip: Hover over Mount Rushmore in western South Dakota to reveal a star, or click
+           the map thumbnail at the bottom of the sidebar to view it larger.
+         </p>
+       </div>
         </main>
     </div>
 
@@ -56,12 +77,6 @@
         
         <div class="modal-map-wrapper" onclick="event.stopPropagation()">
             <img id="modal-img" class="modal-img-content" src="" alt="Enlarged US Map">
-            
-            <!-- Invisible hover hotspot over South Dakota -->
-            <div class="sd-hotspot"></div>
-            
-            <!-- Glimmery question marks picture that pops in on hover -->
-            <img src="question-mark.jpg" alt="Mystery in South Dakota" class="sd-glimmer-popup">
         </div>
     </div>
 

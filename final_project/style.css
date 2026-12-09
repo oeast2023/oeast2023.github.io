@@ -321,3 +321,11 @@ html, body {
     .main-content { width: 100%; height: auto; overflow: visible; }
     body { overflow-y: auto; }
 }
+
+.interactive-map-card {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1rem;
+ box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
