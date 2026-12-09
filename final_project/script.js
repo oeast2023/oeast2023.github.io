@@ -76,13 +76,13 @@ function updatePageContent(pageKey) {
         pageImg.alt = selectedContent.alt || selectedContent.header;
     }
 
-    
+    // 3. Play music & show control button ONLY on Bass Pro Pyramid
     const pyramidAudio = document.getElementById("pyramid-audio");
     const audioBtn = document.getElementById("audio-toggle-btn");
 
-        if (pyramidAudio && audioBtn) {
+    if (pyramidAudio && audioBtn) {
         if (pageKey === "pyramid") {
-            audioBtn.classList.add("visible");
+            audioBtn.style.display = "inline-block";
             pyramidAudio.currentTime = 0;
             pyramidAudio.volume = 0.5;
             pyramidAudio.play()
@@ -90,27 +90,52 @@ function updatePageContent(pageKey) {
                     audioBtn.textContent = "⏸ Pause Music";
                 })
                 .catch(() => {
-                    // Fallback in case browser requires an extra click to start audio
                     audioBtn.textContent = "▶ Play Music";
                 });
         } else {
-            audioBtn.classList.remove("visible");
+            audioBtn.style.display = "none";
             pyramidAudio.pause();
             pyramidAudio.currentTime = 0;
         }
     }
 
-    // 3. Clear active highlight from all sidebar buttons
+    // 4. Trigger special animation ONLY when "I Wonder…" is clicked & scroll to top
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+        mainContent.classList.remove("wonder-animation");
+        void mainContent.offsetWidth;
+
+        if (pageKey === "wonder") {
+            mainContent.classList.add("wonder-animation");
+        }
+        mainContent.scrollTop = 0;
+    }
+
+    // 5. Clear active highlight from all sidebar buttons
     const buttons = document.querySelectorAll(".nav-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
 
-    // 4. Highlight the clicked button
+    // 6. Highlight the clicked button
     const activeTargetBtn = document.getElementById(`btn-${pageKey}`);
     if (activeTargetBtn) {
         activeTargetBtn.classList.add("active");
     }
 }
 
+// Toggles Play/Pause when the visitor clicks the button
+function togglePyramidAudio() {
+    const pyramidAudio = document.getElementById("pyramid-audio");
+    const audioBtn = document.getElementById("audio-toggle-btn");
+    if (!pyramidAudio || !audioBtn) return;
+
+    if (pyramidAudio.paused) {
+        pyramidAudio.play();
+        audioBtn.textContent = "⏸ Pause Music";
+    } else {
+        pyramidAudio.pause();
+        audioBtn.textContent = "▶ Play Music";
+    }
+}
 
 /**
  * Restores everything back to the original starter view
@@ -131,31 +156,24 @@ function resetToHome() {
         pageImg.alt = "Mr. Peabody and Sherman";
     }
 
+    // Hide the audio button and stop the music when returning Home
     const pyramidAudio = document.getElementById("pyramid-audio");
     const audioBtn = document.getElementById("audio-toggle-btn");
-    if (audioBtn) audioBtn.classList.remove("visible");
+    if (audioBtn) audioBtn.style.display = "none";
     if (pyramidAudio) {
         pyramidAudio.pause();
         pyramidAudio.currentTime = 0;
     }
 
+    const mainContent = document.querySelector(".main-content");
+    if (mainContent) {
+        mainContent.classList.remove("wonder-animation");
+        mainContent.scrollTop = 0;
+    }
+
     // Remove active highlight from all buttons
     const buttons = document.querySelectorAll(".nav-btn");
     buttons.forEach(btn => btn.classList.remove("active"));
-}
-
-function togglePyramidAudio() {
-    const pyramidAudio = document.getElementById("pyramid-audio");
-    const audioBtn = document.getElementById("audio-toggle-btn");
-    if (!pyramidAudio || !audioBtn) return;
-
-    if (pyramidAudio.paused) {
-        pyramidAudio.play();
-        audioBtn.textContent = "⏸ Pause Music";
-    } else {
-        pyramidAudio.pause();
-        audioBtn.textContent = "▶ Play Music";
-    }
 }
 
 function openMapModal() {
@@ -208,10 +226,3 @@ document.addEventListener("keydown", (event) => {
  }
 });
 
-
-// Optional: Allow pressing the Escape key to close the enlarged picture
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeImageModal();
-    }
-});
