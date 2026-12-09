@@ -1,154 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Addie and Olivia’s 7 Wonders</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Addie and Olivia’s 7 Wonders</title>
+   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="app-container">
-        <aside class="sidebar">
-            <div class="sidebar-title-wrapper" onclick="resetToHome()">
-                <h2 class="sidebar-title">7 Wonders</h2>
-            </div>
-            <nav class="sidebar-nav">
-                <button id="btn-pyramid" class="nav-btn" onclick="updatePageContent('pyramid')">Bass Pro Pyramid</button>
-                <button id="btn-olive" class="nav-btn" onclick="updatePageContent('olive')">Olive Garden</button>
-                <button id="btn-ranch" class="nav-btn" onclick="updatePageContent('ranch')">Lazy 5 Ranch</button>
-                <button id="btn-statue" class="nav-btn" onclick="updatePageContent('statue')">Buc-ees Statue</button>
-                <button id="btn-lighthouse" class="nav-btn" onclick="updatePageContent('lighthouse')">Strollo’s Lighthouse</button>
-                <button id="btn-pirates" class="nav-btn" onclick="updatePageContent('pirates')">Disneyland’s Pirates of the Caribbean</button>
-                <button id="btn-rhode" class="nav-btn" onclick="updatePageContent('rhode')">Entire State of Rhode Island</button>
-                <button id="btn-wonder" class="nav-btn" onclick="updatePageContent('wonder')">I Wonder…</button>
-            </nav>
+   <div class="app-container">
+       <aside class="sidebar">
+           <div class="sidebar-title-wrapper" onclick="resetToHome()">
+               <h2 class="sidebar-title">7 Wonders</h2>
+           </div>
+           <nav class="sidebar-nav">
+               <button id="btn-pyramid" class="nav-btn" onclick="updatePageContent('pyramid')">Bass Pro Pyramid</button>
+               <button id="btn-olive" class="nav-btn" onclick="updatePageContent('olive')">Olive Garden</button>
+               <button id="btn-ranch" class="nav-btn" onclick="updatePageContent('ranch')">Lazy 5 Ranch</button>
+               <button id="btn-statue" class="nav-btn" onclick="updatePageContent('statue')">Buc-ees Statue</button>
+               <button id="btn-lighthouse" class="nav-btn" onclick="updatePageContent('lighthouse')">Strollo’s Lighthouse</button>
+               <button id="btn-pirates" class="nav-btn" onclick="updatePageContent('pirates')">Disneyland’s Pirates of the Caribbean</button>
+               <button id="btn-rhode" class="nav-btn" onclick="updatePageContent('rhode')">Entire State of Rhode Island</button>
+               <button id="btn-wonder" class="nav-btn" onclick="updatePageContent('wonder')">I Wonder…</button>
+           </nav>
 
-            <!-- Map pinned to the bottom INSIDE the sidebar -->
-            <img src="map.jpg" alt="US Map" class="sidebar-bottom-img" onclick="openImageModal(this.src)">
-        </aside>
+           <!-- Map pinned to the bottom INSIDE the sidebar -->
+           <img src="map.jpg" alt="US Map" class="sidebar-bottom-img" onclick="openImageModal(this.src)">
+       </aside>
 
-        <main class="main-content">
-            <img id="page-image" src="peabody.jpg" alt="Mr. Peabody and Sherman">
+       <main class="main-content">
+           <img id="page-image" src="peabody.jpg" alt="Mr. Peabody and Sherman">
 
-            <header class="main-header">
-                <h1 id="page-header">The Council (us) Has Decided…Here Are Your New World Wonders!</h1>
-                
-                <!-- Action buttons row (hidden until Bass Pro Pyramid is opened) -->
-                <div class="pyramid-controls">
-                    <button id="audio-toggle-btn" class="audio-btn" style="display: none;" onclick="togglePyramidAudio()">
-                        ⏸ Pause Music
-                    </button>
-                    <button id="game-toggle-btn" class="audio-btn" style="display: none;" onclick="togglePyramidGame()">
-                        🧩 Play Puzzle
-                    </button>
-                </div>
-            </header>
-        
-            <section class="content-section">
-                <div id="dynamic-text" class="text-wrapper">
-                    <h2>What is a wonder</h2>
-                    <p>Wow I’m talking about a wonder...</p>
-                    <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
-                </div>
+           <header class="main-header">
+               <h1 id="page-header">The Council (us) Has Decided…Here Are Your New World Wonders!</h1>
+              
+               <!-- Action buttons row (hidden until Bass Pro Pyramid is opened) -->
+               <div class="pyramid-controls">
+                   <button id="audio-toggle-btn" class="audio-btn" style="display: none;" onclick="togglePyramidAudio()">
+                       ⏸ Pause Music
+                   </button>
+                   <button id="game-toggle-btn" class="audio-btn" style="display: none;" onclick="togglePyramidGame()">
+                       🧩 Play Puzzle
+                   </button>
+               </div>
+           </header>
+      
+           <section class="content-section">
+               <div id="dynamic-text" class="text-wrapper">
+                   <h2>What is a wonder</h2>
+                   <p>Wow I’m talking about a wonder...</p>
+                   <p style="margin-top: 15px;">Wow you’re talking about a wonder.</p>
+               </div>
 
-                <!-- Inline Sliding Puzzle Game (hidden until "Play Puzzle" is clicked) -->
-                <div id="pyramid-game-wrapper" class="wrapper" style="display: none;">
-                    <!-- Level selection -->
-                    <div id="levelScreen" class="level-screen">
-                        <div class="level-header">
-                            <h1>Sliding Puzzle</h1>
-                            <button type="button" id="helpBtnLevel" class="help-btn" title="How to play" aria-label="How to play">?</button>
-                        </div>
-                        <p>Choose difficulty</p>
-                        <div class="level-buttons">
-                            <button type="button" data-level="easy" class="level-btn">
-                                <span class="level-name">Easy</span>
-                                <span class="level-desc">3×3 grid · 8 tiles</span>
-                            </button>
-                            <button type="button" data-level="medium" class="level-btn">
-                                <span class="level-name">Medium</span>
-                                <span class="level-desc">4×4 grid · 15 tiles</span>
-                            </button>
-                            <button type="button" data-level="hard" class="level-btn">
-                                <span class="level-name">Hard</span>
-                                <span class="level-desc">5×5 grid · 24 tiles</span>
-                            </button>
-                        </div>
-                    </div>
+               <!-- Inline Bass Pro Pyramid Sliding Puzzle (hidden until Play Puzzle is clicked) -->
+               <div id="pyramid-puzzle-box" class="puzzle-box" style="display: none;">
+                   <div class="puzzle-top-bar">
+                       <h3>Bass Pro Pyramid Puzzle</h3>
+                       <span id="puzzle-moves" class="puzzle-badge">Moves: 0</span>
+                   </div>
 
-                    <!-- Game screen -->
-                    <div id="gameScreen" class="game-screen hidden">
-                        <header class="header">
-                            <h1>Sliding Puzzle</h1>
-                            <button type="button" id="helpBtnGame" class="help-btn" title="How to play" aria-label="How to play">?</button>
-                            <span class="level-badge" id="levelBadge">Easy</span>
-                            <div class="header-actions">
-                                <span class="moves" id="moves">Moves: 0</span>
-                                <button type="button" id="changeLevelBtn" class="btn btn-ghost">Level</button>
-                                <button type="button" id="newGameBtn" class="btn">New Game</button>
-                            </div>
-                        </header>
+                   <div class="puzzle-toolbar">
+                       <button type="button" class="puzzle-btn active-diff" id="diff-3" onclick="setPuzzleSize(3)">Easy (3×3)</button>
+                       <button type="button" class="puzzle-btn" id="diff-4" onclick="setPuzzleSize(4)">Medium (4×4)</button>
+                       <button type="button" class="puzzle-btn" id="diff-5" onclick="setPuzzleSize(5)">Hard (5×5)</button>
+                       <button type="button" class="puzzle-btn puzzle-shuffle" onclick="initPyramidPuzzle()">↻ Shuffle</button>
+                   </div>
 
-                        <div class="game-container">
-                            <div id="board" class="board" role="grid" aria-label="Sliding puzzle board"></div>
-                        </div>
+                   <p id="puzzle-win-msg" class="puzzle-win-msg" style="display: none;">
+                       🎉 You solved the Bass Pro Pyramid!
+                   </p>
 
-                        <!-- Win overlay -->
-                        <div id="winOverlay" class="win-overlay hidden">
-                            <div class="win-box">
-                                <h2>You solved it!</h2>
-                                <p id="winMoves">Moves: 0</p>
-                                <div class="win-actions">
-                                    <button type="button" id="playAgainBtn" class="btn btn-large">Play Again</button>
-                                    <button type="button" id="changeLevelFromWinBtn" class="btn btn-ghost">Change Level</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
+                   <div id="puzzle-board" class="puzzle-board"></div>
+               </div>
+           </section>
+       </main>
+   </div>
 
-    <!-- How to play modal -->
-    <div id="helpOverlay" class="help-overlay hidden" aria-hidden="true">
-        <div class="help-modal" role="dialog" aria-labelledby="helpTitle" aria-modal="true">
-            <div class="help-header">
-                <h2 id="helpTitle">How to play</h2>
-                <button type="button" id="helpClose" class="help-close" aria-label="Close">&times;</button>
-            </div>
-            <div class="help-body">
-                <p>Slide the tiles to reassemble the image.</p>
-                <ul>
-                    <li><strong>Goal:</strong> Arrange the tiles so the full image is restored. The empty space should be in the bottom-right.</li>
-                    <li><strong>Move:</strong> Click or tap any tile that is next to the empty space (above, below, left, or right). That tile will slide into the empty spot.</li>
-                    <li><strong>Levels:</strong> Easy (3×3), Medium (4×4), Hard (5×5). Each level uses a random image from its set.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+   <!-- Full-screen Lightbox Modal with South Dakota Hover Mystery -->
+   <div id="image-modal" class="image-modal" onclick="closeImageModal()">
+       <span class="close-modal-btn">&times;</span>
+      
+       <div class="modal-map-wrapper" onclick="event.stopPropagation()">
+           <img id="modal-img" class="modal-img-content" src="" alt="Enlarged US Map">
+          
+           <!-- Invisible hover hotspot over South Dakota -->
+           <div class="sd-hotspot"></div>
+          
+           <!-- Glimmery question marks picture that pops in on hover -->
+           <img src="question-mark.jpg" alt="Mystery in South Dakota" class="sd-glimmer-popup">
+       </div>
+   </div>
 
-    <!-- Full-screen Lightbox Modal with South Dakota Hover Mystery -->
-    <div id="image-modal" class="image-modal" onclick="closeImageModal()">
-        <span class="close-modal-btn">&times;</span>
-        
-        <div class="modal-map-wrapper" onclick="event.stopPropagation()">
-            <img id="modal-img" class="modal-img-content" src="" alt="Enlarged US Map">
-            
-            <!-- Invisible hover hotspot over South Dakota -->
-            <div class="sd-hotspot"></div>
-            
-            <!-- Glimmery question marks picture that pops in on hover -->
-            <img src="question-mark.jpg" alt="Mystery in South Dakota" class="sd-glimmer-popup">
-        </div>
-    </div>
+   <!-- Audio track for Bass Pro Pyramid -->
+   <audio id="pyramid-audio" src="pyramids.mp3" loop preload="auto"></audio>
 
-    <!-- Audio track for Bass Pro Pyramid -->
-    <audio id="pyramid-audio" src="pyramids.mp3" loop preload="auto"></audio>
-
-    <script src="script.js"></script>
-    <script src="puzzle.js"></script>
+   <script src="script.js"></script>
 </body>
 </html>
