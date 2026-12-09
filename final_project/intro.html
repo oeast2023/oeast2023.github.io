@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Project Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: lightgray;
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .summary-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px dimgray;
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: darkred; /* Garnet-adjacent */
+            margin-top: 0;
+            border-bottom: 2px solid black;
+            padding-bottom: 10px;
+        }
+        .metadata {
+            font-weight: bold;
+            color: dimgray;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            color: darkred;
+            margin-top: 25px;
+            margin-bottom: 5px;
+        }
+        p {
+            line-height: 1.6;
+        }
+        .launch-btn {
+            display: block;
+            text-align: center;
+            background-color: black;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 30px;
+            transition: background-color 0.2s;
+        }
+        .launch-btn:hover {
+            background-color: darkred;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="summary-container">
+        <h1>Final Project: Our Seven Wonders</h1>
+        
+        <div class="metadata">
+            Developers: Adelyn Ayler and Olivia East<br>
+            Course: Web Design and Development using AI Tools
+        </div>
+
+        <h3 class="section-title">Project Overview</h3>
+        <p>This website is meant to act as a portfolio for our proposal of what the new Wonders of the World should be, with seven mimicries of the current Seven Wonders, and one special addition. This website is for anyone who needs a laugh, notably anyone who is friends with either one of us (ideally both). The main reason why we decided to pursue this project is to allow ourselves the opportunity to reflect on some of the inside jokes we have established over the past four years as our time at USC comes to a close, allowing us to have lighthearted fun with one another in a way we haven’t been able to in a course before.</p>
+
+        <h3 class="section-title">AI Audit & Development Notes</h3>
+        <p>AI was used pretty heavily with this project, notably with the generation of visuals and the general formatting of our page. However, we both agreed we wanted to write the descriptions of each location to keep the wording true to us. The two visuals that we generated from AI were the map (acting as the first interactive component of our website) and the visual for our (secret) Eight Wonder. To supplement our map, we also had the AI code our hover feature, which tied these two components together. Additionally, after unsuccessfully trying to transfer code from an external source for our game, we used AI to generate the HTML, JavaScript, and stylesheet for us.
+
+While helpful, the AI did produce several problems for us. We had an incredibly difficult time with Google Gemini not properly correlating ID labels, mixing up what type of code should go in each section, and adding code that would undo the progress we previously made, such as making our buttons not work anymore. Nonetheless, we persevered.</p>
+
+        <a href="final_project/index.html" class="launch-btn">Launch Project</a>
+    </div>
+
+</body>
+</html>
