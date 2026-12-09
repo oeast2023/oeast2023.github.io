@@ -257,7 +257,7 @@ document.addEventListener("keydown", function(event) {
     hard: 1500,
   };
 
-  const PUZZLE_IMAGES = [
+const PUZZLE_IMAGES = [
     // Easy
     "https://upload.wikimedia.org/wikipedia/commons/e/e0/Bass_Pro_Pyramid.png",
     "https://upload.wikimedia.org/wikipedia/commons/1/18/The_Pyramid_Memphis_Tennessee.jpg",
@@ -273,15 +273,15 @@ document.addEventListener("keydown", function(event) {
   ];
 
   const IMAGE_INDEX_BY_LEVEL = {
-    easy:,
-    medium:,
-    hard:,
+    easy: new Array(0, 1, 2),
+    medium: new Array(3, 4, 5),
+    hard: new Array(6, 7, 8)
   };
 
   let state = {
     level: "easy",
     size: 4,
-    grid: [],
+    grid: new Array(),
     emptyIndex: 0,
     moves: 0,
     currentImageUrl: "",
@@ -294,7 +294,7 @@ document.addEventListener("keydown", function(event) {
     const n = size;
     const row = Math.floor(index / n);
     const col = index % n;
-    const neighbors = [];
+    const neighbors = new Array();
     if (row > 0) neighbors.push(index - n);
     if (row < n - 1) neighbors.push(index + n);
     if (col > 0) neighbors.push(index - 1);
@@ -304,7 +304,7 @@ return neighbors;
 }
 function createSolvablePuzzle(size) {
 const n = size * size;
-const grid = [];
+const grid = new Array();
 for (let i = 1; i < n; i++) grid.push(i);
 grid.push(0);
 let emptyIndex = n - 1;
@@ -312,7 +312,9 @@ const movesCount = SHUFFLE_MOVES[state.level] || 500;
 for (let i = 0; i < movesCount; i++) {
 const neighbors = getNeighbors(emptyIndex, size);
 const next = neighbors[Math.floor(Math.random() * neighbors.length)];
-[grid[emptyIndex], grid[next]] = [grid[next], grid[emptyIndex]];
+const temp = grid[emptyIndex];
+grid[emptyIndex] = grid[next];
+grid[next] = temp;
 emptyIndex = next;
 }
 return { grid, emptyIndex };
@@ -321,9 +323,9 @@ function startNewGame() {
 state.size = LEVELS[state.level];
 const indices = IMAGE_INDEX_BY_LEVEL[state.level];
 state.currentImageUrl = PUZZLE_IMAGES[indices[Math.floor(Math.random() * indices.length)]];
-const { grid, emptyIndex } = createSolvablePuzzle(state.size);
-state.grid = grid;
-state.emptyIndex = emptyIndex;
+const result = createSolvablePuzzle(state.size);
+state.grid = result.grid;
+state.emptyIndex = result.emptyIndex;
 state.moves = 0;
 render();
 $("#winOverlay").classList.add("hidden");
@@ -334,7 +336,9 @@ return getNeighbors(state.emptyIndex, state.size).includes(index);
 function moveTile(index) {
 if (!isAdjacentToEmpty(index)) return;
 const empty = state.emptyIndex;
-[state.grid[empty], state.grid[index]] = [state.grid[index], state.grid[empty]];
+const temp = state.grid[empty];
+state.grid[empty] = state.grid[index];
+state.grid[index] = temp;
 state.emptyIndex = index;
 state.moves += 1;
 render();
