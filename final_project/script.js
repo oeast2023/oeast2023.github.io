@@ -219,12 +219,6 @@ function resetToHome() {
        mainContent.scrollTop = 0;
    }
 
-    const gameBtn = document.getElementById("game-toggle-btn");
-    const gameWrapper = document.getElementById("pyramid-game-wrapper");
-    if (gameBtn) gameBtn.style.display = "none";
-    if (gameWrapper) gameWrapper.style.display = "none";
-
-
 
    // Remove active highlight from all buttons
    const buttons = document.querySelectorAll(".nav-btn");
