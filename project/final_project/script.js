@@ -28,8 +28,8 @@ const pageData = {
        alt: "Buc-ee's Beaver Statue"
    },
    lighthouse: {
-       header: "Stroll on Over",
-       title: "About Strollo's Lighthouse",
+       header: "Strollo's Lighthouse",
+       title: "Stroll on Over",
        text: "<p>Like a true beacon in the night, Strollo’s Lighthouse simply lights up our world, and it is too good not to share with others. Rather than the Lighthouse of Alexandria (boring), THIS Lighthouse can offer you both Italian ice and ice cream. Can’t you imagine yourself eating a scoop of rocky road in the lantern room? Whenever we have lost our way, Strollo’s lighthouse always guides us home.</p>",
        image: "lighthouse.jpg",
        alt: "Strollo's Lighthouse"
