@@ -8,15 +8,15 @@ const pageData = {
    },
    olive: {
        header: "Olive Garden",
-       title: "Unlimited Breadsticks",
-       text: "<p>Write your Olive Garden description here...</p>",
+       title: "The Greatest Breadsticks This Side of the Euphrates River",
+       text: "<p>Olive Garden may not hang, but can YOU hang at Olive Garden? Drown any and all of your sorrows in endless breadsticks and pasta that is mediocre. However, this specific Olive Garden location was selected for its beautiful view: a Target logo with an outline of its beloved dog (doesn’t that just fuel the appetite)? After that, you can go and gamble the rest of your money away hoping to get enough just to go back to Olive Garden one last time. Happy oliving!</p>",
        image: "olive-garden.jpg",
        alt: "Olive Garden breadsticks"
    },
    ranch: {
        header: "Lazy 5 Ranch",
-       title: "About Lazy 5 Ranch",
-       text: "<p>Write your Lazy 5 Ranch description here...</p>",
+       title: "Anything but Lazy",
+       text: "<p>Artemis would be proud of this temple, dedicated to everyone’s favorite animals: zebra that is black with white stripes, bull with horns that bore into your car, and llama that will mock you and endlessly block your path. Bring the whole family to this establishment. It's been Meemaw’s dream to pet an emu, and who are you to deny her of her greatest wish? Artemis may be the goddess of the hunt, but you can’t hunt these animals…they hunt you. Run.</p>",
        image: "ranch.jpg",
        alt: "Animals at Lazy 5 Ranch"
    },
