@@ -249,9 +249,9 @@ html, body {
 /* Glimmery Question Marks Popup */
 .sd-glimmer-popup {
     position: absolute;
-    top: 8%;
+    top: 16%;                /* Increased from 8% to move it down directly over South Dakota */
     left: 42%;
-    width: 150px;
+    width: 85px;             /* Decreased from 150px to make the image smaller */
     height: auto;
     pointer-events: none;
     z-index: 10;
@@ -259,6 +259,7 @@ html, body {
     transform: translateX(-50%) scale(0.4) translateY(20px);
     transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 
 .sd-hotspot:hover + .sd-glimmer-popup {
     opacity: 1;
